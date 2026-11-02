@@ -20,9 +20,7 @@ const RecipeDetail = ({ recipe, onBack }) => {
         {/* Recipe Header */}
         <div className="bg-white rounded-3xl shadow-xl overflow-hidden mb-8">
           <div className="relative h-96 bg-gradient-to-br from-raw-umber to-cafe-noir">
-            <div className="w-full h-full flex items-center justify-center text-8xl">
-              {recipe.emoji || '🍽️'}
-            </div>
+            <img src={recipe.image} alt={recipe.title} className="h-full w-full object-cover" />
           </div>
           
           <div className="p-8 md:p-12">
@@ -95,4 +93,3 @@ const RecipeDetail = ({ recipe, onBack }) => {
 };
 
 export default RecipeDetail;
-

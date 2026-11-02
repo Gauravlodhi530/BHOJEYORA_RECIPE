@@ -7,6 +7,11 @@ import Recipes from './pages/Recipes';
 import Categories from './pages/Categories';
 import About from './pages/About';
 import RecipeDetailPage from './pages/RecipeDetailPage';
+import PressMedia from './pages/PressMedia';
+import PrivacyPolicy from './pages/PrivacyPolicy';
+import TermsConditions from './pages/TermsConditions';
+import Accessibility from './pages/Accessibility';
+import CookiesConsent from './pages/CookiesConsent';
 
 function App() {
   return (
@@ -19,6 +24,11 @@ function App() {
             <Route path="/recipes" element={<Recipes />} />
             <Route path="/categories" element={<Categories />} />
             <Route path="/about" element={<About />} />
+            <Route path="/press-media" element={<PressMedia />} />
+            <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+            <Route path="/terms-and-conditions" element={<TermsConditions />} />
+            <Route path="/accessibility" element={<Accessibility />} />
+            <Route path="/cookies-and-consent" element={<CookiesConsent />} />
             <Route path="/recipe/:id" element={<RecipeDetailPage />} />
           </Routes>
         </main>
@@ -29,4 +39,3 @@ function App() {
 }
 
 export default App;
-

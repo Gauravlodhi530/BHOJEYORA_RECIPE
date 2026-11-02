@@ -1,20 +1,17 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { sampleRecipes } from '../data/recipes';
+import { recipeCategories } from '../data/homeSections';
 
 const Categories = () => {
   const navigate = useNavigate();
 
-  const categories = [
-    { name: 'Breakfast', emoji: '🥐', count: sampleRecipes.filter(r => r.category === 'Breakfast').length },
-    { name: 'Lunch', emoji: '🥗', count: sampleRecipes.filter(r => r.category === 'Lunch').length },
-    { name: 'Dinner', emoji: '🍽️', count: sampleRecipes.filter(r => r.category === 'Dinner').length },
-    { name: 'Dessert', emoji: '🍰', count: sampleRecipes.filter(r => r.category === 'Dessert').length },
-    { name: 'Vegetarian', emoji: '🥕', count: sampleRecipes.filter(r => r.tags?.includes('Vegetarian')).length },
-    { name: 'Vegan', emoji: '🌱', count: sampleRecipes.filter(r => r.tags?.includes('Vegan')).length },
-    { name: 'Quick & Easy', emoji: '⚡', count: sampleRecipes.filter(r => r.tags?.includes('Quick')).length },
-    { name: 'Comfort Food', emoji: '🍲', count: sampleRecipes.filter(r => r.tags?.includes('Comfort Food')).length },
-  ];
+  const categories = recipeCategories.map((category) => ({
+    ...category,
+    count: sampleRecipes.filter((recipe) =>
+      recipe.category === category.name || recipe.tags?.includes(category.name)
+    ).length,
+  }));
 
   const handleCategoryClick = (categoryName) => {
     navigate('/recipes', { state: { category: categoryName } });
@@ -35,21 +32,21 @@ const Categories = () => {
 
         {/* Categories Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {categories.map((category, index) => (
+          {categories.map((category) => (
             <button
-              key={index}
+              key={category.name}
               onClick={() => handleCategoryClick(category.name)}
-              className="bg-white rounded-2xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 text-left group"
+              className="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 text-left group"
             >
-              <div className="text-6xl mb-4 group-hover:scale-110 transition-transform duration-300">
-                {category.emoji}
+              <img src={category.image} alt={category.name} loading="lazy" className="h-44 w-full object-cover" />
+              <div className="p-6">
+                <h3 className="text-2xl font-bold text-cafe-noir mb-2 group-hover:text-hunter-green transition-colors">
+                  {category.name}
+                </h3>
+                <p className="text-gray-500">
+                  {category.count} {category.count === 1 ? 'recipe' : 'recipes'}
+                </p>
               </div>
-              <h3 className="text-2xl font-bold text-cafe-noir mb-2 group-hover:text-hunter-green transition-colors">
-                {category.name}
-              </h3>
-              <p className="text-gray-500">
-                {category.count} {category.count === 1 ? 'recipe' : 'recipes'}
-              </p>
             </button>
           ))}
         </div>
@@ -60,15 +57,15 @@ const Categories = () => {
             Popular Categories
           </h2>
           <div className="grid md:grid-cols-2 gap-8">
-            {categories.slice(0, 4).map((category, index) => {
+            {categories.slice(0, 4).map((category) => {
               const categoryRecipes = sampleRecipes.filter(
                 r => r.category === category.name || r.tags?.includes(category.name)
               ).slice(0, 3);
 
               return (
-                <div key={index} className="bg-white rounded-2xl shadow-lg p-8">
+                <div key={category.name} className="bg-white rounded-2xl shadow-lg p-8">
                   <div className="flex items-center space-x-4 mb-6">
-                    <span className="text-4xl">{category.emoji}</span>
+                    <img src={category.image} alt="" className="h-16 w-16 rounded-full object-cover" />
                     <div>
                       <h3 className="text-2xl font-bold text-cafe-noir">{category.name}</h3>
                       <p className="text-gray-500">{category.count} recipes</p>
@@ -82,7 +79,7 @@ const Categories = () => {
                         className="w-full text-left p-4 rounded-lg hover:bg-khaki transition-colors group"
                       >
                         <div className="flex items-center space-x-3">
-                          <span className="text-2xl">{recipe.emoji}</span>
+                          <img src={recipe.image} alt="" className="h-12 w-12 rounded-lg object-cover" />
                           <div className="flex-1">
                             <h4 className="font-semibold text-cafe-noir group-hover:text-hunter-green transition-colors">
                               {recipe.title}
@@ -113,4 +110,3 @@ const Categories = () => {
 };
 
 export default Categories;
-

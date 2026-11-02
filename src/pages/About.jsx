@@ -7,7 +7,7 @@ const About = () => {
         {/* Hero Section */}
         <div className="text-center mb-16">
           <h1 className="text-5xl md:text-6xl font-bold text-cafe-noir mb-6">
-            About RecipeHub
+            About BHOJEYORA
           </h1>
           <p className="text-xl text-gray-600 leading-relaxed max-w-2xl mx-auto">
             Your trusted companion in the kitchen, bringing you delicious recipes 
@@ -21,7 +21,7 @@ const About = () => {
           <section>
             <h2 className="text-3xl font-bold text-cafe-noir mb-4">Our Mission</h2>
             <p className="text-lg text-gray-700 leading-relaxed">
-              At RecipeHub, we believe that cooking should be accessible, enjoyable, and 
+              At BHOJEYORA, we believe that cooking should be accessible, enjoyable, and 
               inspiring for everyone. Our mission is to provide a curated collection of 
               high-quality recipes that are easy to follow, beautifully presented, and 
               designed to help you create memorable meals in your own kitchen.
@@ -33,7 +33,7 @@ const About = () => {
             <h2 className="text-3xl font-bold text-cafe-noir mb-6">What We Offer</h2>
             <div className="grid md:grid-cols-2 gap-6">
               <div className="bg-khaki rounded-xl p-6">
-                <div className="text-4xl mb-3">🍳</div>
+                <div className="mb-3 text-3xl font-bold text-hunter-green" aria-hidden="true">01</div>
                 <h3 className="text-xl font-semibold text-cafe-noir mb-2">Diverse Recipes</h3>
                 <p className="text-gray-700">
                   From quick weekday meals to elaborate weekend feasts, we have recipes 
@@ -41,7 +41,7 @@ const About = () => {
                 </p>
               </div>
               <div className="bg-khaki rounded-xl p-6">
-                <div className="text-4xl mb-3">📱</div>
+                <div className="mb-3 text-3xl font-bold text-hunter-green" aria-hidden="true">02</div>
                 <h3 className="text-xl font-semibold text-cafe-noir mb-2">Easy Navigation</h3>
                 <p className="text-gray-700">
                   Our intuitive interface makes it simple to find exactly what you're 
@@ -49,7 +49,7 @@ const About = () => {
                 </p>
               </div>
               <div className="bg-khaki rounded-xl p-6">
-                <div className="text-4xl mb-3">⏱️</div>
+                <div className="mb-3 text-3xl font-bold text-hunter-green" aria-hidden="true">03</div>
                 <h3 className="text-xl font-semibold text-cafe-noir mb-2">Time-Saving</h3>
                 <p className="text-gray-700">
                   Filter recipes by preparation time to find quick meals for busy days 
@@ -57,7 +57,7 @@ const About = () => {
                 </p>
               </div>
               <div className="bg-khaki rounded-xl p-6">
-                <div className="text-4xl mb-3">🌱</div>
+                <div className="mb-3 text-3xl font-bold text-hunter-green" aria-hidden="true">04</div>
                 <h3 className="text-xl font-semibold text-cafe-noir mb-2">Dietary Options</h3>
                 <p className="text-gray-700">
                   Find vegetarian, vegan, and other dietary-specific recipes to suit 
@@ -139,4 +139,3 @@ const About = () => {
 };
 
 export default About;
-

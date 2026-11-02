@@ -4,6 +4,11 @@ import Hero from '../components/Hero';
 import SearchBar from '../components/SearchBar';
 import CategoryFilter from '../components/CategoryFilter';
 import RecipeGrid from '../components/RecipeGrid';
+import PopularRecipesSection from '../components/PopularRecipesSection';
+import LatestRecipesSection from '../components/LatestRecipesSection';
+import PopularCategoriesSection from '../components/PopularCategoriesSection';
+import EgglessBakingSection from '../components/EgglessBakingSection';
+import WorldVegetarianSection from '../components/WorldVegetarianSection';
 import { sampleRecipes } from '../data/recipes';
 
 const Home = () => {
@@ -43,9 +48,13 @@ const Home = () => {
         onCategoryChange={handleCategoryChange} 
       />
       <RecipeGrid recipes={filteredRecipes} onRecipeClick={handleRecipeClick} />
+      <PopularRecipesSection />
+      <LatestRecipesSection />
+      <PopularCategoriesSection />
+      <EgglessBakingSection />
+      <WorldVegetarianSection />
     </div>
   );
 };
 
 export default Home;
-

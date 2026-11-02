@@ -1,13 +1,20 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 
 const Footer = () => {
   return (
-    <footer className="bg-cafe-noir text-khaki mt-20">
+    <footer className="mt-20 border-t-4 border-amber-400 bg-dark-green text-khaki">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8">
           {/* Brand */}
           <div className="space-y-4">
-            <h3 className="text-2xl font-bold">RecipeHub</h3>
+            <Link to="/" className="inline-flex w-40 items-center justify-center rounded-lg bg-[#f7f4e8] " aria-label="BHOJEYORA home">
+              <img
+                src="/Bhojeyora%20Vegetarian%20Logo.png"
+                alt="BHOJEYORA — Pure Vegetarian Recipes"
+                className="h-full w-full"
+              />
+            </Link>
             <p className="text-khaki/80">
               Discover delicious recipes from around the world. Cook with confidence.
             </p>
@@ -17,10 +24,10 @@ const Footer = () => {
           <div>
             <h4 className="font-semibold text-lg mb-4">Quick Links</h4>
             <ul className="space-y-2 text-khaki/80">
-              <li><a href="#" className="hover:text-white transition-colors">Home</a></li>
-              <li><a href="#" className="hover:text-white transition-colors">Recipes</a></li>
-              <li><a href="#" className="hover:text-white transition-colors">Categories</a></li>
-              <li><a href="#" className="hover:text-white transition-colors">About</a></li>
+              <li><Link to="/" className="hover:text-white transition-colors">Home</Link></li>
+              <li><Link to="/recipes" className="hover:text-white transition-colors">Recipes</Link></li>
+              <li><Link to="/categories" className="hover:text-white transition-colors">Categories</Link></li>
+              <li><Link to="/about" className="hover:text-white transition-colors">About</Link></li>
             </ul>
           </div>
           
@@ -28,10 +35,21 @@ const Footer = () => {
           <div>
             <h4 className="font-semibold text-lg mb-4">Categories</h4>
             <ul className="space-y-2 text-khaki/80">
-              <li><a href="#" className="hover:text-white transition-colors">Breakfast</a></li>
-              <li><a href="#" className="hover:text-white transition-colors">Lunch</a></li>
-              <li><a href="#" className="hover:text-white transition-colors">Dinner</a></li>
-              <li><a href="#" className="hover:text-white transition-colors">Dessert</a></li>
+              <li><Link to="/categories" className="hover:text-white transition-colors">Breakfast</Link></li>
+              <li><Link to="/categories" className="hover:text-white transition-colors">Lunch</Link></li>
+              <li><Link to="/categories" className="hover:text-white transition-colors">Dinner</Link></li>
+              <li><Link to="/categories" className="hover:text-white transition-colors">Dessert</Link></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 className="font-semibold text-lg mb-4">Information</h4>
+            <ul className="space-y-2 text-khaki/80">
+              <li><Link to="/press-media" className="hover:text-white transition-colors">Press &amp; Media</Link></li>
+              <li><Link to="/privacy-policy" className="hover:text-white transition-colors">Privacy Policy</Link></li>
+              <li><Link to="/cookies-and-consent" className="hover:text-white transition-colors">Cookies &amp; Consent</Link></li>
+              <li><Link to="/terms-and-conditions" className="hover:text-white transition-colors">Terms &amp; Conditions</Link></li>
+              <li><Link to="/accessibility" className="hover:text-white transition-colors">Accessibility</Link></li>
             </ul>
           </div>
           
@@ -59,7 +77,7 @@ const Footer = () => {
         </div>
         
         <div className="border-t border-khaki/20 mt-8 pt-8 text-center text-khaki/60">
-          <p>&copy; 2024 RecipeHub. All rights reserved.</p>
+          <p>&copy; 2026 BHOJEYORA. All rights reserved.</p>
         </div>
       </div>
     </footer>
@@ -67,4 +85,3 @@ const Footer = () => {
 };
 
 export default Footer;
-
