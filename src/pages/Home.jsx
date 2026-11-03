@@ -9,7 +9,8 @@ import LatestRecipesSection from '../components/LatestRecipesSection';
 import PopularCategoriesSection from '../components/PopularCategoriesSection';
 import EgglessBakingSection from '../components/EgglessBakingSection';
 import WorldVegetarianSection from '../components/WorldVegetarianSection';
-import { sampleRecipes } from '../data/recipes';
+import { recipes } from '../data/recipes';
+import PageMeta from '../components/PageMeta';
 
 const Home = () => {
   const navigate = useNavigate();
@@ -28,12 +29,13 @@ const Home = () => {
     navigate(`/recipe/${recipe.id}`);
   };
 
-  // Filter recipes based on category and search
-  const filteredRecipes = sampleRecipes.filter(recipe => {
-    const matchesCategory = activeCategory === 'All' || 
+  const filteredRecipes = recipes.filter((recipe) => {
+    const matchesCategory =
+      activeCategory === 'All' ||
       recipe.category === activeCategory ||
-      recipe.tags?.some(tag => tag.toLowerCase().includes(activeCategory.toLowerCase()));
-    const matchesSearch = !searchTerm || 
+      recipe.tags?.some((tag) => tag.toLowerCase().includes(activeCategory.toLowerCase()));
+    const matchesSearch =
+      !searchTerm ||
       recipe.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
       recipe.description.toLowerCase().includes(searchTerm.toLowerCase());
     return matchesCategory && matchesSearch;
@@ -41,13 +43,24 @@ const Home = () => {
 
   return (
     <div className="min-h-screen bg-khaki">
+      <PageMeta
+        title="Vegetarian Recipes"
+        path="/"
+        description="Explore vegetarian recipe ideas, Indian cooking, global flavors, and eggless baking at BHOJEYORA."
+      />
       <Hero />
       <SearchBar onSearch={handleSearch} />
-      <CategoryFilter 
-        activeCategory={activeCategory} 
-        onCategoryChange={handleCategoryChange} 
+      <CategoryFilter
+        activeCategory={activeCategory}
+        onCategoryChange={handleCategoryChange}
       />
-      <RecipeGrid recipes={filteredRecipes} onRecipeClick={handleRecipeClick} />
+      {filteredRecipes.length > 0 ? (
+        <RecipeGrid recipes={filteredRecipes} onRecipeClick={handleRecipeClick} />
+      ) : (
+        <p className="mx-auto max-w-3xl px-4 py-10 text-center text-gray-700" role="status">
+          No recipes match those filters. Try another category or search.
+        </p>
+      )}
       <PopularRecipesSection />
       <LatestRecipesSection />
       <PopularCategoriesSection />

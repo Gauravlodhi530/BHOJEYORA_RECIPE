@@ -1,14 +1,15 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import { sampleRecipes } from '../data/recipes';
+import { recipes } from '../data/recipes';
 import { recipeCategories } from '../data/homeSections';
+import PageMeta from '../components/PageMeta';
 
 const Categories = () => {
   const navigate = useNavigate();
 
   const categories = recipeCategories.map((category) => ({
     ...category,
-    count: sampleRecipes.filter((recipe) =>
+    count: recipes.filter((recipe) =>
       recipe.category === category.name || recipe.tags?.includes(category.name)
     ).length,
   }));
@@ -19,13 +20,18 @@ const Categories = () => {
 
   return (
     <div className="min-h-screen bg-khaki py-12">
+      <PageMeta
+        title="Recipe Categories"
+        path="/categories"
+        description="Browse vegetarian recipe ideas by category on BHOJEYORA."
+      />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Page Header */}
         <div className="text-center mb-16">
-          <h1 className="text-5xl md:text-6xl font-bold text-cafe-noir mb-4">
+          <h1 className="mb-4 text-4xl font-bold text-cafe-noir sm:text-5xl md:text-6xl">
             Recipe Categories
           </h1>
-          <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+          <p className="mx-auto max-w-2xl text-base text-gray-600 sm:text-xl">
             Browse recipes by category. Find exactly what you're looking for!
           </p>
         </div>
@@ -39,8 +45,8 @@ const Categories = () => {
               className="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 text-left group"
             >
               <img src={category.image} alt={category.name} loading="lazy" className="h-44 w-full object-cover" />
-              <div className="p-6">
-                <h3 className="text-2xl font-bold text-cafe-noir mb-2 group-hover:text-hunter-green transition-colors">
+              <div className="p-4 sm:p-6">
+                <h3 className="mb-2 text-xl font-bold text-cafe-noir transition-colors group-hover:text-hunter-green sm:text-2xl">
                   {category.name}
                 </h3>
                 <p className="text-gray-500">
@@ -53,21 +59,21 @@ const Categories = () => {
 
         {/* Featured Recipes by Category */}
         <div className="mt-20">
-          <h2 className="text-4xl font-bold text-cafe-noir mb-12 text-center">
-            Popular Categories
+          <h2 className="mb-8 text-3xl font-bold text-cafe-noir text-center sm:mb-12 sm:text-4xl">
+            Explore categories
           </h2>
           <div className="grid md:grid-cols-2 gap-8">
             {categories.slice(0, 4).map((category) => {
-              const categoryRecipes = sampleRecipes.filter(
+              const categoryRecipes = recipes.filter(
                 r => r.category === category.name || r.tags?.includes(category.name)
               ).slice(0, 3);
 
               return (
-                <div key={category.name} className="bg-white rounded-2xl shadow-lg p-8">
+                <div key={category.name} className="rounded-2xl bg-white p-5 shadow-lg sm:p-8">
                   <div className="flex items-center space-x-4 mb-6">
                     <img src={category.image} alt="" className="h-16 w-16 rounded-full object-cover" />
                     <div>
-                      <h3 className="text-2xl font-bold text-cafe-noir">{category.name}</h3>
+                      <h3 className="text-xl font-bold text-cafe-noir sm:text-2xl">{category.name}</h3>
                       <p className="text-gray-500">{category.count} recipes</p>
                     </div>
                   </div>

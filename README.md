@@ -1,10 +1,10 @@
 # BHOJEYORA
 
-BHOJEYORA is a vegetarian recipe website featuring Indian favorites, global dishes, and eggless baking inspiration. Browse recipe collections, search and filter the sample recipes, and view ingredient lists and cooking instructions.
+BHOJEYORA is a vegetarian recipe website featuring Indian favorites, global dishes, and eggless baking inspiration. Browse recipe collections, search and filter recipes, and view ingredient lists and cooking instructions.
 
 ## Features
 
-- Homepage sections for popular recipes, the latest collection, popular categories, eggless baking, and world vegetarian recipes
+- Homepage sections for recipe ideas, categories, eggless baking, and world vegetarian recipes
 - Recipe search and category filters
 - Recipe cards with preparation time, servings, ratings, and recipe details
 - Category browsing and recipe detail routes
@@ -84,12 +84,12 @@ src/
 
 ## Recipe Data
 
-The application currently uses local sample data:
+The application currently uses local content data:
 
 - `src/data/recipes.js` contains recipe details, ingredients, instructions, and recipe image URLs.
 - `src/data/homeSections.js` contains homepage collection and category names, image URLs, and alternative text.
 
-Recipe and collection photographs are currently served from Unsplash and require an internet connection to load.
+Recipe and collection photographs are served from Unsplash and require an internet connection to load. Confirm the current Unsplash license and any applicable attribution or usage conditions before publishing each image.
 
 ## Notes
 

@@ -6,11 +6,11 @@ const LatestRecipesSection = () => (
     <div className="mx-auto max-w-[1200px] px-3 sm:px-5">
        <div className="mb-9 text-center">
         <p className="font-semibold uppercase tracking-[0.2em] text-hunter-green">
-          Fresh from the kitchen
+          Browse the collection
         </p>
-        <h2 className="mt-2 text-3xl font-bold text-cafe-noir md:text-4xl">Latest recipes</h2>
+        <h2 className="mt-2 text-3xl font-bold text-cafe-noir md:text-4xl">More recipe inspiration</h2>
         <p className="mx-auto mt-3 max-w-2xl text-gray-600">
-          New and updated vegetarian favorites, ready to inspire your next meal.
+          Explore more vegetarian dishes and cooking themes from BHOJEYORA.
         </p>
       </div>
       <div className="grid grid-cols-2 gap-4 md:gap-5 lg:grid-cols-4">
@@ -24,8 +24,8 @@ const LatestRecipesSection = () => (
                 className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/15 via-transparent to-transparent" />
-              <div className="absolute inset-x-5 bottom-3 flex justify-center">
-                <span className="border border-[#d4b36b] bg-[#efc66d] px-5 py-2 text-center text-[10px] font-bold uppercase tracking-[0.18em] text-[#3a2a1d] shadow-sm sm:text-[11px]">
+              <div className="absolute inset-x-2 bottom-2 flex justify-center sm:inset-x-5 sm:bottom-3">
+                <span className="border border-[#d4b36b] bg-[#efc66d] px-2 py-2 text-center text-[9px] font-bold uppercase tracking-[0.1em] text-[#3a2a1d] shadow-sm sm:px-5 sm:text-[11px] sm:tracking-[0.18em]">
                   {item.label}
                 </span>
               </div>

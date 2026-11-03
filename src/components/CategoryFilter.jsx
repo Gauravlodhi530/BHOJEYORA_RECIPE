@@ -18,7 +18,9 @@ const CategoryFilter = ({ activeCategory, onCategoryChange }) => {
         {categories.map((category) => (
           <button
             key={category}
+            type="button"
             onClick={() => onCategoryChange(category)}
+            aria-pressed={activeCategory === category}
             className={`px-6 py-3 rounded-full font-medium transition-all duration-200 ${
               activeCategory === category
                 ? 'bg-hunter-green text-white shadow-lg'
@@ -34,4 +36,3 @@ const CategoryFilter = ({ activeCategory, onCategoryChange }) => {
 };
 
 export default CategoryFilter;
-

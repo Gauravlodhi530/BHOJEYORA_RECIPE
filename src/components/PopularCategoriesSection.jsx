@@ -4,9 +4,9 @@ import { popularCategories } from '../data/homeSections';
 
 const PopularCategoriesSection = () => (
   <HomeCollectionSection
-    eyebrow="Find your next favorite"
-    title="Popular categories"
-    description="Browse much-loved collections, from everyday dals and sabzis to festive sweets, snacks, and Indian food classics. Find a dish for healthy meals, celebrations, or quick weeknight dinners."
+    eyebrow="Explore by interest"
+    title="Recipe categories"
+    description="Browse the site's food categories to find ideas that suit the kind of meal you want to make."
     items={popularCategories}
     className="bg-white/50"
   />

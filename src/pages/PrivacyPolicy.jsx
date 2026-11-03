@@ -1,46 +1,69 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import InfoPageLayout from '../components/InfoPageLayout';
+import PageMeta from '../components/PageMeta';
 
 const PrivacyPolicy = () => (
-  <InfoPageLayout
-    title="Privacy Policy"
-    intro="This policy explains what information may be processed when you visit and use BHOJEYORA."
-    updated="This policy describes the current BHOJEYORA website. If the site adds accounts, newsletter subscriptions, analytics, or other data-collection features, this policy should be updated to reflect them."
-    sections={[
-      {
-        title: 'Information you provide',
-        content: [
-          'BHOJEYORA does not currently require an account or provide a newsletter signup or comment form. The recipe search and category controls work in your browser to filter the recipes shown on the page.',
-          'If you email us, we receive the information you choose to include in your message, such as your email address and the contents of your enquiry. We use it to respond and do not publish your message without permission.',
-        ],
-      },
-      {
-        title: 'Technical information and hosting',
-        content: [
-          'When a website is requested, its hosting provider may process technical information such as an IP address, browser and device details, requested pages, and request time to deliver and protect the service. The specific information and retention period depend on the hosting provider and its configuration.',
-        ],
-      },
-      {
-        title: 'Images and third-party services',
-        content: [
-          'Some recipe and category photographs are loaded from Unsplash. Your browser connects to Unsplash to retrieve those images, so Unsplash may receive technical request information. Please consult Unsplash’s privacy information for its handling of that data.',
-        ],
-      },
-      {
-        title: 'Cookies and local storage',
-        content: [
-          'The BHOJEYORA interface does not currently use an account or save your recipe searches as a profile. Your browser or hosting provider may still use essential technical storage or processing; check your browser settings and hosting configuration for details.',
-        ],
-      },
-      {
-        title: 'Your choices and contact',
-        content: [
-          'You can choose not to send us personal information and can block third-party image requests in your browser, though some images may then not appear. For privacy questions or requests, email hello@recipehub.com.',
-          'Privacy rights depend on where you live. If you contact us about a request, please tell us your region so we can respond appropriately.',
-        ],
-      },
-    ]}
-  />
+  <>
+    <PageMeta
+      title="Privacy Policy"
+      path="/privacy-policy"
+      description="Read how BHOJEYORA handles information, third-party images, cookies, and advertising."
+    />
+    <InfoPageLayout
+      title="Privacy Policy"
+      intro="This policy explains what information may be processed when you visit and use BHOJEYORA."
+      updated="This policy describes the current site. It should be reviewed whenever hosting, advertising, analytics, or other data practices change."
+      sections={[
+        {
+          title: 'Information you provide',
+          content: [
+            'BHOJEYORA does not currently require an account or provide a newsletter signup, comment form, or public contact form. Recipe search and category filtering happen in your browser.',
+            'We do not currently publish a public email address for enquiries. If a contact channel or data-collection feature is added, this policy will be updated to describe the information collected and how it is used.',
+          ],
+        },
+        {
+          title: 'Technical information and hosting',
+          content: [
+            'When you request a page, the hosting provider may process technical information such as your IP address, browser and device details, requested pages, and request time to deliver and protect the service. The provider determines the specific information and retention period under its configuration and policies.',
+          ],
+        },
+        {
+          title: 'Images and third-party services',
+          content: [
+            'Some recipe and category photographs are served by Unsplash. Your browser requests those images from Unsplash, which may receive technical request information. Review Unsplash’s privacy information for details about its handling of that data.',
+          ],
+        },
+        {
+          title: 'Cookies and advertising',
+          content: [
+            'The current website does not include account features, analytics tags, or advertising code. If advertising is added, third-party vendors such as Google may use cookies or similar technologies to serve, measure, and personalize ads. We will update this policy and provide any consent choices required for the regions where the site is available before enabling such advertising.',
+            <>
+              For information about Google’s advertising technologies and settings, see{' '}
+              <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noreferrer" className="font-semibold text-hunter-green underline underline-offset-4">
+                Google’s advertising policies
+              </a>{' '}
+              and{' '}
+              <a href="https://myadcenter.google.com/" target="_blank" rel="noreferrer" className="font-semibold text-hunter-green underline underline-offset-4">
+                My Ad Center
+              </a>.
+            </>,
+          ],
+        },
+        {
+          title: 'Your choices and contact',
+          content: [
+            'You can choose not to provide personal information and can block third-party image requests in your browser, though some images may then not appear. You can also manage cookies and site data through your browser settings.',
+            <>
+              Privacy rights depend on where you live. We do not currently publish a public email address or contact form; the{' '}
+              <Link to="/contact" className="font-semibold text-hunter-green underline underline-offset-4">Contact page</Link>{' '}
+              explains the current status.
+            </>,
+          ],
+        },
+      ]}
+    />
+  </>
 );
 
 export default PrivacyPolicy;

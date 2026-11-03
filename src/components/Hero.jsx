@@ -1,46 +1,46 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { sampleRecipes } from '../data/recipes';
+import { recipes } from '../data/recipes';
 
 const Hero = () => {
   return (
-    <section className="relative bg-hunter-green text-khaki py-10 md:py-20 overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid md:grid-cols-2 gap-12 items-center">
-          <div className="space-y-6">
+    <section className="relative overflow-hidden bg-hunter-green py-8 text-khaki sm:py-10 md:py-20">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="grid items-center gap-8 md:grid-cols-2 md:gap-12">
+          <div className="space-y-5 sm:space-y-6">
             <p className="font-semibold uppercase tracking-widest text-khaki/75">
               Truly 100% vegetarian recipes
             </p>
-            <h2 className="text-4xl md:text-5xl font-bold leading-tight">
+            <h1 className="text-3xl font-bold leading-tight sm:text-4xl md:text-5xl">
               Indian &amp; global recipes, made with care
-            </h2>
-            <p className="text-lg text-khaki/90 leading-relaxed">
-              Discover authentic vegetarian recipes rooted in tradition, wholesome global dishes, and eggless baking. Every recipe is tested in the kitchen and shared with clear, step-by-step guidance to make cooking feel simple and rewarding.
+            </h1>
+            <p className="text-base leading-relaxed text-khaki/90 sm:text-lg">
+              Discover vegetarian recipes rooted in tradition, wholesome global dishes, and eggless baking, with clear, step-by-step guidance to make cooking feel simple and rewarding.
             </p>
-            <p className="text-khaki/80">
-              Tried, trusted, and always vegetarian — recipes you can rely on.
-            </p>
-            <Link 
+            <Link
               to="/recipes"
-              className="inline-block bg-raw-umber hover:bg-cafe-noir text-white px-8 py-4 rounded-full font-semibold text-lg transition-all duration-200 shadow-lg hover:shadow-xl transform hover:-translate-y-1"
+              className="inline-block rounded-full bg-raw-umber px-6 py-3 text-base font-semibold text-white shadow-lg transition-all duration-200 hover:-translate-y-1 hover:bg-cafe-noir hover:shadow-xl sm:px-8 sm:py-4 sm:text-lg"
             >
               Browse Recipe Index
             </Link>
           </div>
-          
+
           <div className="relative">
-            <div className="w-[40vw] h-[70vh] rounded-3xl overflow-hidden shadow-2xl bg-gradient-to-br from-raw-umber to-cafe-noir">
-              <img
-                src={sampleRecipes[0].image}
-                alt={sampleRecipes[0].title}
-                className="h-full w-full object-cover"
-              />
+            <div className="aspect-[4/3] overflow-hidden rounded-2xl bg-gradient-to-br from-raw-umber to-cafe-noir shadow-2xl sm:rounded-3xl md:aspect-auto md:h-[60vh] md:min-h-96">
+              {recipes[0] && (
+                <img
+                  src={recipes[0].image}
+                  alt={recipes[0].title}
+                  fetchPriority="high"
+                  className="h-full w-full object-cover"
+                />
+              )}
             </div>
-            <div className="absolute -bottom-4 -right-4 w-32 h-32 bg-hunter-green rounded-full opacity-20 blur-2xl"></div>
+            <div className="absolute -bottom-4 -right-4 h-32 w-32 rounded-full bg-hunter-green opacity-20 blur-2xl" />
           </div>
         </div>
       </div>
-    </section>
+      </section>
   );
 };
 

@@ -1,10 +1,9 @@
-// Sample recipe data
-export const sampleRecipes = [
+// Vegetarian recipe content displayed by the site.
+export const recipes = [
   {
     id: 1,
     title: 'Mediterranean Quinoa Bowl',
     description: 'A vibrant, healthy bowl packed with fresh vegetables, protein-rich quinoa, and a zesty lemon-herb dressing.',
-    rating: '4.8',
     time: '30 min',
     servings: '4 servings',
     image: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=900&q=80',
@@ -36,7 +35,6 @@ export const sampleRecipes = [
     id: 2,
     title: 'Creamy Mushroom Risotto',
     description: 'Rich and creamy Italian risotto with wild mushrooms, finished with parmesan and fresh herbs.',
-    rating: '4.9',
     time: '45 min',
     servings: '4 servings',
     image: 'https://images.unsplash.com/photo-1476124369491-e7addf5db371?auto=format&fit=crop&w=900&q=80',
@@ -71,7 +69,6 @@ export const sampleRecipes = [
     id: 3,
     title: 'Thai Green Curry',
     description: 'Aromatic and spicy Thai curry with coconut milk, vegetables, and fragrant herbs.',
-    rating: '4.7',
     time: '35 min',
     servings: '4 servings',
     image: 'https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=900&q=80',
@@ -105,7 +102,6 @@ export const sampleRecipes = [
     id: 4,
     title: 'Eggless Chocolate Cake',
     description: 'A soft, rich chocolate cake made without eggs for an easy, crowd-pleasing dessert.',
-    rating: '5.0',
     time: '45 min',
     servings: '8 servings',
     image: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=900&q=80',
@@ -135,7 +131,6 @@ export const sampleRecipes = [
     id: 5,
     title: 'Kanda Poha',
     description: 'A light and savory Indian breakfast of flattened rice with onion, peanuts, and fresh lemon.',
-    rating: '4.6',
     time: '20 min',
     servings: '2 servings',
     image: 'https://images.unsplash.com/photo-1789991184412-c29c9dfa2b39?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D?auto=format&fit=crop&w=900&q=80',
@@ -166,7 +161,6 @@ export const sampleRecipes = [
     id: 6,
     title: 'Paneer Butter Masala',
     description: 'Paneer in a creamy tomato and cashew sauce with warming Indian spices.',
-    rating: '4.9',
     time: '40 min',
     servings: '4 servings',
     image: 'https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=900&q=80',

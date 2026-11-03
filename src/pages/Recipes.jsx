@@ -3,7 +3,8 @@ import { useNavigate, useLocation } from 'react-router-dom';
 import SearchBar from '../components/SearchBar';
 import CategoryFilter from '../components/CategoryFilter';
 import RecipeGrid from '../components/RecipeGrid';
-import { sampleRecipes } from '../data/recipes';
+import { recipes } from '../data/recipes';
+import PageMeta from '../components/PageMeta';
 
 const Recipes = () => {
   const navigate = useNavigate();
@@ -31,7 +32,7 @@ const Recipes = () => {
   };
 
   // Filter recipes based on category and search
-  const filteredRecipes = sampleRecipes.filter(recipe => {
+  const filteredRecipes = recipes.filter(recipe => {
     const matchesCategory = activeCategory === 'All' || 
       recipe.category === activeCategory ||
       recipe.tags?.some(tag => tag.toLowerCase().includes(activeCategory.toLowerCase()));
@@ -43,13 +44,18 @@ const Recipes = () => {
 
   return (
     <div className="min-h-screen bg-khaki py-12">
+      <PageMeta
+        title="All Recipes"
+        path="/recipes"
+        description="Browse and filter BHOJEYORA's vegetarian recipes."
+      />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Page Header */}
         <div className="text-center mb-12">
-          <h1 className="text-5xl md:text-6xl font-bold text-cafe-noir mb-4">
+          <h1 className="mb-4 text-4xl font-bold text-cafe-noir sm:text-5xl md:text-6xl">
             All Recipes
           </h1>
-          <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+          <p className="mx-auto max-w-2xl text-base text-gray-600 sm:text-xl">
             Discover our collection of delicious recipes from around the world. 
             Find your next favorite dish!
           </p>
@@ -88,4 +94,3 @@ const Recipes = () => {
 };
 
 export default Recipes;
-
