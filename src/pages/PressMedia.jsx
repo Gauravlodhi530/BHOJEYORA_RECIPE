@@ -1,15 +1,9 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import InfoPageLayout from '../components/InfoPageLayout';
-import PageMeta from '../components/PageMeta';
 
 const PressMedia = () => (
   <>
-    <PageMeta
-      title="Press & Media"
-      path="/press-media"
-      description="Background information and material-use guidance for BHOJEYORA."
-    />
     <InfoPageLayout
       title="Press & Media"
       intro="Background information about BHOJEYORA for journalists, creators, and potential collaborators."

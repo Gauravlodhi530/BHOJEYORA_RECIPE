@@ -10,7 +10,6 @@ import PopularCategoriesSection from '../components/PopularCategoriesSection';
 import EgglessBakingSection from '../components/EgglessBakingSection';
 import WorldVegetarianSection from '../components/WorldVegetarianSection';
 import { recipes } from '../data/recipes';
-import PageMeta from '../components/PageMeta';
 
 const Home = () => {
   const navigate = useNavigate();
@@ -26,7 +25,7 @@ const Home = () => {
   };
 
   const handleRecipeClick = (recipe) => {
-    navigate(`/recipe/${recipe.id}`);
+    navigate(`/recipes/${recipe.slug || recipe.id}`);
   };
 
   const filteredRecipes = recipes.filter((recipe) => {
@@ -43,11 +42,6 @@ const Home = () => {
 
   return (
     <div className="min-h-screen bg-khaki">
-      <PageMeta
-        title="Vegetarian Recipes"
-        path="/"
-        description="Explore vegetarian recipe ideas, Indian cooking, global flavors, and eggless baking at BHOJEYORA."
-      />
       <Hero />
       <SearchBar onSearch={handleSearch} />
       <CategoryFilter

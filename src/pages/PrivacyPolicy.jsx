@@ -1,15 +1,9 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import InfoPageLayout from '../components/InfoPageLayout';
-import PageMeta from '../components/PageMeta';
 
 const PrivacyPolicy = () => (
   <>
-    <PageMeta
-      title="Privacy Policy"
-      path="/privacy-policy"
-      description="Read how BHOJEYORA handles information, third-party images, cookies, and advertising."
-    />
     <InfoPageLayout
       title="Privacy Policy"
       intro="This policy explains what information may be processed when you visit and use BHOJEYORA."

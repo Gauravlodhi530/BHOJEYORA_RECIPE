@@ -1,4 +1,5 @@
 import React from 'react';
+import ResponsiveImage from './ResponsiveImage';
 
 const RecipeCard = ({ recipe, onClick }) => {
   return (
@@ -8,10 +9,10 @@ const RecipeCard = ({ recipe, onClick }) => {
       className="block w-full transform overflow-hidden rounded-2xl bg-white text-left shadow-lg transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl group"
     >
       <div className="relative h-52 overflow-hidden bg-gradient-to-br from-raw-umber to-cafe-noir sm:h-64">
-        <img
+        <ResponsiveImage
           src={recipe.image}
           alt={recipe.title}
-          loading="lazy"
+          sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
           className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-110"
         />
       </div>

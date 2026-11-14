@@ -1,5 +1,6 @@
 import React from 'react';
 import { latestFeaturedCollections, latestCategoryPills } from '../data/homeSections';
+import ResponsiveImage from './ResponsiveImage';
 
 const LatestRecipesSection = () => (
   <section className="bg-[#f3f2f0] py-10 md:py-14">
@@ -17,10 +18,10 @@ const LatestRecipesSection = () => (
         {latestFeaturedCollections.map((item) => (
           <article key={item.label} className="group relative overflow-hidden rounded-none bg-white shadow-sm">
             <div className="relative aspect-[4/5] overflow-hidden bg-[#e6e1db]">
-              <img
+              <ResponsiveImage
                 src={item.image}
                 alt={item.alt}
-                loading="lazy"
+                sizes="(min-width: 1024px) 25vw, 50vw"
                 className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/15 via-transparent to-transparent" />
@@ -38,10 +39,10 @@ const LatestRecipesSection = () => (
         {latestCategoryPills.map((category) => (
           <div key={category.name} className="flex flex-col items-center text-center">
             <div className="h-20 w-20 overflow-hidden rounded-full border-2 border-white bg-white shadow-md transition-transform duration-300 hover:scale-105 sm:h-24 sm:w-24">
-              <img
+              <ResponsiveImage
                 src={category.image}
                 alt={category.name}
-                loading="lazy"
+                sizes="96px"
                 className="h-full w-full object-cover"
               />
             </div>

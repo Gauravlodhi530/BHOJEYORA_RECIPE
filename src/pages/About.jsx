@@ -1,14 +1,8 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import PageMeta from '../components/PageMeta';
 
 const About = () => (
   <>
-    <PageMeta
-      title="About"
-      path="/about"
-      description="Learn about BHOJEYORA's focus on vegetarian cooking and its editorial approach."
-    />
     <div className="min-h-screen bg-khaki py-8 sm:py-12">
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         <header className="mb-10 text-center sm:mb-16">

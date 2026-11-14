@@ -1,15 +1,9 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import InfoPageLayout from '../components/InfoPageLayout';
-import PageMeta from '../components/PageMeta';
 
 const Accessibility = () => (
   <>
-    <PageMeta
-      title="Accessibility Statement"
-      path="/accessibility"
-      description="Read about BHOJEYORA's accessibility goals and current feedback options."
-    />
     <InfoPageLayout
       title="Accessibility Statement"
       intro="BHOJEYORA is working to make its recipes and website easier for everyone to use."

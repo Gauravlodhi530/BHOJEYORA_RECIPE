@@ -2,7 +2,7 @@ import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { recipes } from '../data/recipes';
 import { recipeCategories } from '../data/homeSections';
-import PageMeta from '../components/PageMeta';
+import ResponsiveImage from '../components/ResponsiveImage';
 
 const Categories = () => {
   const navigate = useNavigate();
@@ -20,11 +20,6 @@ const Categories = () => {
 
   return (
     <div className="min-h-screen bg-khaki py-12">
-      <PageMeta
-        title="Recipe Categories"
-        path="/categories"
-        description="Browse vegetarian recipe ideas by category on BHOJEYORA."
-      />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Page Header */}
         <div className="text-center mb-16">
@@ -44,7 +39,12 @@ const Categories = () => {
               onClick={() => handleCategoryClick(category.name)}
               className="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 text-left group"
             >
-              <img src={category.image} alt={category.name} loading="lazy" className="h-44 w-full object-cover" />
+              <ResponsiveImage
+                src={category.image}
+                alt={category.name}
+                sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+                className="h-44 w-full object-cover"
+              />
               <div className="p-4 sm:p-6">
                 <h3 className="mb-2 text-xl font-bold text-cafe-noir transition-colors group-hover:text-hunter-green sm:text-2xl">
                   {category.name}
@@ -71,7 +71,7 @@ const Categories = () => {
               return (
                 <div key={category.name} className="rounded-2xl bg-white p-5 shadow-lg sm:p-8">
                   <div className="flex items-center space-x-4 mb-6">
-                    <img src={category.image} alt="" className="h-16 w-16 rounded-full object-cover" />
+                    <ResponsiveImage src={category.image} alt="" sizes="64px" className="h-16 w-16 rounded-full object-cover" />
                     <div>
                       <h3 className="text-xl font-bold text-cafe-noir sm:text-2xl">{category.name}</h3>
                       <p className="text-gray-500">{category.count} recipes</p>
@@ -81,11 +81,11 @@ const Categories = () => {
                     {categoryRecipes.map((recipe) => (
                       <button
                         key={recipe.id}
-                        onClick={() => navigate(`/recipe/${recipe.id}`)}
+                        onClick={() => navigate(`/recipes/${recipe.slug || recipe.id}`)}
                         className="w-full text-left p-4 rounded-lg hover:bg-khaki transition-colors group"
                       >
                         <div className="flex items-center space-x-3">
-                          <img src={recipe.image} alt="" className="h-12 w-12 rounded-lg object-cover" />
+                          <ResponsiveImage src={recipe.image} alt="" sizes="48px" className="h-12 w-12 rounded-lg object-cover" />
                           <div className="flex-1">
                             <h4 className="font-semibold text-cafe-noir group-hover:text-hunter-green transition-colors">
                               {recipe.title}

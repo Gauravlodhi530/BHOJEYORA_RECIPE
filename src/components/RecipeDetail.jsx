@@ -1,4 +1,5 @@
 import React from 'react';
+import ResponsiveImage from './ResponsiveImage';
 
 const RecipeDetail = ({ recipe, onBack }) => {
   if (!recipe) return null;
@@ -20,7 +21,14 @@ const RecipeDetail = ({ recipe, onBack }) => {
         {/* Recipe Header */}
         <div className="bg-white rounded-3xl shadow-xl overflow-hidden mb-8">
           <div className="relative aspect-[4/3] bg-gradient-to-br from-raw-umber to-cafe-noir sm:aspect-video">
-            <img src={recipe.image} alt={recipe.title} className="h-full w-full object-cover" />
+            <ResponsiveImage
+              src={recipe.image}
+              alt={recipe.title}
+              loading="eager"
+              fetchPriority="high"
+              sizes="(min-width: 1024px) 960px, 100vw"
+              className="h-full w-full object-cover"
+            />
           </div>
           
           <div className="p-5 sm:p-8 md:p-12">

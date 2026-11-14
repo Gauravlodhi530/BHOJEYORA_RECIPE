@@ -1,13 +1,7 @@
 import InfoPageLayout from '../components/InfoPageLayout';
-import PageMeta from '../components/PageMeta';
 
 const EditorialPolicy = () => (
   <>
-    <PageMeta
-      title="Editorial Policy"
-      path="/editorial-policy"
-      description="BHOJEYORA's editorial standards for original vegetarian recipe content."
-    />
     <InfoPageLayout
       title="Editorial Policy"
       intro="Our editorial standards are intended to make vegetarian cooking information clear, responsible, and useful."

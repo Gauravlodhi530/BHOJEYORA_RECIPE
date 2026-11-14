@@ -1,44 +1,54 @@
 import { absoluteUrl, SITE_NAME } from '../config/site';
+import { getImageUrl } from './imageUrl';
+
+const parseDuration = (duration) => {
+  if (!duration) return undefined;
+
+  const hours = Number(duration.match(/(\d+(?:\.\d+)?)\s*(?:h|hr|hrs|hours?)/i)?.[1] || 0);
+  const minutes = Number(duration.match(/(\d+(?:\.\d+)?)\s*(?:m|min|mins|minutes?)/i)?.[1] || 0);
+  if (!hours && !minutes) return undefined;
+
+  const wholeHours = Math.floor(hours + minutes / 60);
+  const remainingMinutes = Math.round((hours + minutes / 60 - wholeHours) * 60);
+  return `PT${wholeHours ? `${wholeHours}H` : ''}${remainingMinutes ? `${remainingMinutes}M` : ''}`;
+};
 
 const hasRecipeDetails = (recipe) =>
-  recipe &&
-  recipe.description &&
-  recipe.image &&
-  recipe.prepTime &&
-  recipe.cookTime &&
-  recipe.totalTime &&
-  recipe.servings &&
-  Array.isArray(recipe.ingredients) &&
-  recipe.ingredients.length > 0 &&
-  Array.isArray(recipe.instructions) &&
-  recipe.instructions.length > 0;
+  Boolean(
+    recipe?.title
+    && recipe.description
+    && recipe.image
+    && Array.isArray(recipe.ingredients)
+    && recipe.ingredients.length
+    && Array.isArray(recipe.instructions)
+    && recipe.instructions.length,
+  );
 
-export const createRecipeStructuredData = (recipe) => {
+export const createRecipeStructuredData = (recipe, canonicalUrl) => {
   if (!hasRecipeDetails(recipe)) return null;
 
   return {
     '@context': 'https://schema.org',
     '@type': 'Recipe',
+    '@id': `${canonicalUrl}#recipe`,
     name: recipe.title,
     description: recipe.description,
-    image: [recipe.image],
-    prepTime: recipe.prepTime,
-    cookTime: recipe.cookTime,
-    totalTime: recipe.totalTime,
-    recipeYield: String(recipe.servings),
+    image: [getImageUrl(recipe.image, 1200)],
+    ...(parseDuration(recipe.time) ? { totalTime: parseDuration(recipe.time) } : {}),
+    ...(recipe.servings ? { recipeYield: String(recipe.servings) } : {}),
     recipeIngredient: recipe.ingredients,
     recipeInstructions: recipe.instructions.map((text) => ({
       '@type': 'HowToStep',
       text,
     })),
-    ...(recipe.cuisine ? { recipeCuisine: recipe.cuisine } : {}),
     ...(recipe.category ? { recipeCategory: recipe.category } : {}),
     suitableForDiet: 'https://schema.org/VegetarianDiet',
-    ...(recipe.eggless ? { keywords: 'eggless' } : {}),
+    ...(recipe.tags?.length ? { keywords: recipe.tags.join(', ') } : {}),
     isPartOf: {
       '@type': 'WebSite',
       name: SITE_NAME,
       url: absoluteUrl('/'),
     },
+    mainEntityOfPage: canonicalUrl,
   };
 };

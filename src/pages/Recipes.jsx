@@ -4,7 +4,6 @@ import SearchBar from '../components/SearchBar';
 import CategoryFilter from '../components/CategoryFilter';
 import RecipeGrid from '../components/RecipeGrid';
 import { recipes } from '../data/recipes';
-import PageMeta from '../components/PageMeta';
 
 const Recipes = () => {
   const navigate = useNavigate();
@@ -28,7 +27,7 @@ const Recipes = () => {
   };
 
   const handleRecipeClick = (recipe) => {
-    navigate(`/recipe/${recipe.id}`);
+    navigate(`/recipes/${recipe.slug || recipe.id}`);
   };
 
   // Filter recipes based on category and search
@@ -44,11 +43,6 @@ const Recipes = () => {
 
   return (
     <div className="min-h-screen bg-khaki py-12">
-      <PageMeta
-        title="All Recipes"
-        path="/recipes"
-        description="Browse and filter BHOJEYORA's vegetarian recipes."
-      />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Page Header */}
         <div className="text-center mb-12">

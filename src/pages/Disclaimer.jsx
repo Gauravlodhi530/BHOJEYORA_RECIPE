@@ -1,13 +1,7 @@
 import InfoPageLayout from '../components/InfoPageLayout';
-import PageMeta from '../components/PageMeta';
 
 const Disclaimer = () => (
   <>
-    <PageMeta
-      title="Disclaimer"
-      path="/disclaimer"
-      description="Important information about recipe content, food safety, and third-party material on BHOJEYORA."
-    />
     <InfoPageLayout
       title="Disclaimer"
       intro="Read this information before relying on recipe or other editorial content on BHOJEYORA."

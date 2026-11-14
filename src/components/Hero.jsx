@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { recipes } from '../data/recipes';
+import ResponsiveImage from './ResponsiveImage';
 
 const Hero = () => {
   return (
@@ -28,10 +29,12 @@ const Hero = () => {
           <div className="relative">
             <div className="aspect-[4/3] overflow-hidden rounded-2xl bg-gradient-to-br from-raw-umber to-cafe-noir shadow-2xl sm:rounded-3xl md:aspect-auto md:h-[60vh] md:min-h-96">
               {recipes[0] && (
-                <img
+                <ResponsiveImage
                   src={recipes[0].image}
                   alt={recipes[0].title}
                   fetchPriority="high"
+                  loading="eager"
+                  sizes="(min-width: 768px) 50vw, 100vw"
                   className="h-full w-full object-cover"
                 />
               )}

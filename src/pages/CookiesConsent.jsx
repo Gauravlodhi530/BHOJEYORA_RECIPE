@@ -1,15 +1,9 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import InfoPageLayout from '../components/InfoPageLayout';
-import PageMeta from '../components/PageMeta';
 
 const CookiesConsent = () => (
   <>
-    <PageMeta
-      title="Cookies & Consent"
-      path="/cookies-and-consent"
-      description="Learn how cookies and third-party technologies may be used on BHOJEYORA."
-    />
     <InfoPageLayout
       title="Cookies & Consent"
       intro="Learn about cookies, browser storage, and the choices available while using BHOJEYORA."

@@ -1,12 +1,5 @@
-import PageMeta from '../components/PageMeta';
-
 const Contact = () => (
   <>
-    <PageMeta
-      title="Contact"
-      path="/contact"
-      description="Contact information for BHOJEYORA, a vegetarian recipe publication."
-    />
     <section className="mx-auto max-w-3xl px-4 py-12 sm:px-6 md:py-16 lg:px-8">
       <p className="font-semibold uppercase tracking-widest text-hunter-green">BHOJEYORA</p>
       <h1 className="mt-3 text-4xl font-bold text-cafe-noir md:text-5xl">Contact</h1>

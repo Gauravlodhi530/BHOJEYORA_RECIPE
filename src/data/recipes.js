@@ -1,7 +1,15 @@
 // Vegetarian recipe content displayed by the site.
+const createSlug = (value) => String(value || '')
+  .toLowerCase()
+  .trim()
+  .replace(/[^a-z0-9\s-]/g, '')
+  .replace(/\s+/g, '-')
+  .replace(/-+/g, '-');
+
 export const recipes = [
   {
     id: 1,
+    slug: 'mediterranean-quinoa-bowl',
     title: 'Mediterranean Quinoa Bowl',
     description: 'A vibrant, healthy bowl packed with fresh vegetables, protein-rich quinoa, and a zesty lemon-herb dressing.',
     time: '30 min',
@@ -33,6 +41,7 @@ export const recipes = [
   },
   {
     id: 2,
+    slug: 'creamy-mushroom-risotto',
     title: 'Creamy Mushroom Risotto',
     description: 'Rich and creamy Italian risotto with wild mushrooms, finished with parmesan and fresh herbs.',
     time: '45 min',
@@ -67,6 +76,7 @@ export const recipes = [
   },
   {
     id: 3,
+    slug: 'thai-green-curry',
     title: 'Thai Green Curry',
     description: 'Aromatic and spicy Thai curry with coconut milk, vegetables, and fragrant herbs.',
     time: '35 min',
@@ -100,6 +110,7 @@ export const recipes = [
   },
   {
     id: 4,
+    slug: 'eggless-chocolate-cake',
     title: 'Eggless Chocolate Cake',
     description: 'A soft, rich chocolate cake made without eggs for an easy, crowd-pleasing dessert.',
     time: '45 min',
@@ -129,6 +140,7 @@ export const recipes = [
   },
   {
     id: 5,
+    slug: 'kanda-poha',
     title: 'Kanda Poha',
     description: 'A light and savory Indian breakfast of flattened rice with onion, peanuts, and fresh lemon.',
     time: '20 min',
@@ -159,6 +171,7 @@ export const recipes = [
   },
   {
     id: 6,
+    slug: 'paneer-butter-masala',
     title: 'Paneer Butter Masala',
     description: 'Paneer in a creamy tomato and cashew sauce with warming Indian spices.',
     time: '40 min',

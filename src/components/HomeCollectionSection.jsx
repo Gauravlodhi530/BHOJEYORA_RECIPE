@@ -1,4 +1,5 @@
 import React from 'react';
+import ResponsiveImage from './ResponsiveImage';
 
 const HomeCollectionSection = ({ eyebrow, title, description, items, className = '' }) => (
   <section className={`py-16 ${className}`}>
@@ -11,10 +12,10 @@ const HomeCollectionSection = ({ eyebrow, title, description, items, className =
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {items.map((item) => (
           <article key={item.name} className="group overflow-hidden rounded-2xl bg-white shadow-md transition-shadow hover:shadow-lg">
-            <img
+            <ResponsiveImage
               src={item.image}
               alt={item.alt}
-              loading="lazy"
+              sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
               className="h-48 w-full object-cover transition-transform duration-300 group-hover:scale-105"
             />
             <div className="p-5">

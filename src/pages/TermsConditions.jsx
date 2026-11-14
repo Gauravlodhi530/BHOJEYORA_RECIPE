@@ -1,14 +1,8 @@
 import React from 'react';
 import InfoPageLayout from '../components/InfoPageLayout';
-import PageMeta from '../components/PageMeta';
 
 const TermsConditions = () => (
   <>
-    <PageMeta
-      title="Terms & Conditions"
-      path="/terms-and-conditions"
-      description="Read the terms for using BHOJEYORA's vegetarian cooking website."
-    />
     <InfoPageLayout
       title="Terms & Conditions"
       intro="These terms explain the basic rules for using BHOJEYORA. By accessing the site, you agree to use it responsibly."
