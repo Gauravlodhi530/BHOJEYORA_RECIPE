@@ -62,7 +62,7 @@ const getRouteMetadata = (pathname) => {
     const recipe = recipes.find((item) => item.slug === slug || item.id === Number(slug));
     if (recipe) {
       return {
-        title: recipe.title,
+        title: recipe.seoTitle || recipe.title,
         description: recipe.description,
         canonicalPath: `/recipes/${recipe.slug || recipe.id}`,
         type: 'article',
@@ -78,7 +78,7 @@ const getRouteMetadata = (pathname) => {
     const recipe = recipes.find((item) => item.id === Number(legacyRecipeMatch[1]));
     if (recipe) {
       return {
-        title: recipe.title,
+        title: recipe.seoTitle || recipe.title,
         description: recipe.description,
         canonicalPath: `/recipes/${recipe.slug || recipe.id}`,
         type: 'article',

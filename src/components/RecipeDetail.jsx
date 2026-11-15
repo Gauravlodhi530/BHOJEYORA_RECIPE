@@ -89,6 +89,20 @@ const RecipeDetail = ({ recipe, onBack }) => {
             </ol>
           </div>
         </div>
+
+        {recipe.tips?.length > 0 && (
+          <section className="mt-5 rounded-2xl bg-white p-5 shadow-lg sm:mt-8 sm:p-8">
+            <h2 className="mb-5 text-2xl font-bold text-cafe-noir sm:text-3xl">Cooking Tips</h2>
+            <ul className="space-y-3">
+              {recipe.tips.map((tip, index) => (
+                <li key={index} className="flex items-start space-x-3">
+                  <span className="mt-1 text-hunter-green">•</span>
+                  <span className="text-base leading-relaxed text-gray-700 sm:text-lg">{tip}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
       </div>
     </div>
   );

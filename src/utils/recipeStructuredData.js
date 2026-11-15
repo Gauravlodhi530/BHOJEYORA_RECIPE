@@ -43,7 +43,12 @@ export const createRecipeStructuredData = (recipe, canonicalUrl) => {
     })),
     ...(recipe.category ? { recipeCategory: recipe.category } : {}),
     suitableForDiet: 'https://schema.org/VegetarianDiet',
-    ...(recipe.tags?.length ? { keywords: recipe.tags.join(', ') } : {}),
+    ...(
+      recipe.seoKeyword || recipe.tags?.length
+        ? { keywords: [recipe.seoKeyword, ...(recipe.tags || [])].filter(Boolean).join(', ') }
+        : {}
+    ),
+    ...(recipe.tips?.length ? { recipeTips: recipe.tips } : {}),
     isPartOf: {
       '@type': 'WebSite',
       name: SITE_NAME,

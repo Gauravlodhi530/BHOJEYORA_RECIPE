@@ -11,7 +11,13 @@ export const recipes = [
     id: 1,
     slug: 'mediterranean-quinoa-bowl',
     title: 'Mediterranean Quinoa Bowl',
-    description: 'A vibrant, healthy bowl packed with fresh vegetables, protein-rich quinoa, and a zesty lemon-herb dressing.',
+    seoTitle: 'Healthy Mediterranean Quinoa Bowl Recipe',
+    description: 'Make a healthy Mediterranean quinoa bowl with fresh vegetables, protein-rich quinoa, and a zesty lemon-herb dressing.',
+    seoKeyword: 'healthy Mediterranean quinoa bowl',
+    tips: [
+      'Rinse quinoa before cooking to remove its natural bitter coating.',
+      'Let the cooked quinoa cool before adding the vegetables to keep them crisp.',
+    ],
     time: '30 min',
     servings: '4 servings',
     image: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=900&q=80',
@@ -27,7 +33,7 @@ export const recipes = [
       '1/4 cup kalamata olives',
       '2 tbsp olive oil',
       '1 lemon, juiced',
-      'Fresh herbs (parsley, mint)',
+      '2 tbsp chopped fresh parsley and mint',
       'Salt and pepper to taste'
     ],
     instructions: [
@@ -44,6 +50,11 @@ export const recipes = [
     slug: 'creamy-mushroom-risotto',
     title: 'Creamy Mushroom Risotto',
     description: 'Rich and creamy Italian risotto with wild mushrooms, finished with parmesan and fresh herbs.',
+    seoKeyword: 'creamy mushroom risotto recipe',
+    tips: [
+      'Keep the broth warm and add it gradually so the rice cooks evenly.',
+      'Stir regularly, but not constantly, to help the risotto turn creamy without breaking the rice.',
+    ],
     time: '45 min',
     servings: '4 servings',
     image: 'https://images.unsplash.com/photo-1476124369491-e7addf5db371?auto=format&fit=crop&w=900&q=80',
@@ -59,7 +70,7 @@ export const recipes = [
       '1/2 cup parmesan cheese',
       '2 tbsp butter',
       '2 tbsp olive oil',
-      'Fresh thyme',
+      '1 tsp fresh thyme leaves',
       'Salt and pepper'
     ],
     instructions: [
@@ -78,7 +89,13 @@ export const recipes = [
     id: 3,
     slug: 'thai-green-curry',
     title: 'Thai Green Curry',
-    description: 'Aromatic and spicy Thai curry with coconut milk, vegetables, and fragrant herbs.',
+    seoTitle: 'Easy Thai Green Curry with Vegetables',
+    description: 'Make an easy Thai green curry with vegetables, coconut milk, and fragrant herbs for a flavorful vegetarian dinner.',
+    seoKeyword: 'easy Thai green curry with vegetables',
+    tips: [
+      'Taste the curry paste before adding it; brands vary in heat and saltiness.',
+      'Simmer the vegetables just until tender so they keep their texture.',
+    ],
     time: '35 min',
     servings: '4 servings',
     image: 'https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=900&q=80',
@@ -93,8 +110,8 @@ export const recipes = [
       '2 tbsp vegetable oil',
       '1 tbsp brown sugar',
       '2 tbsp soy sauce',
-      'Fresh basil leaves',
-      'Lime wedges',
+      '1/4 cup fresh basil leaves',
+      '1 lime, cut into wedges',
       'Jasmine rice for serving'
     ],
     instructions: [
@@ -112,7 +129,13 @@ export const recipes = [
     id: 4,
     slug: 'eggless-chocolate-cake',
     title: 'Eggless Chocolate Cake',
-    description: 'A soft, rich chocolate cake made without eggs for an easy, crowd-pleasing dessert.',
+    seoTitle: 'Moist Eggless Chocolate Cake Recipe',
+    description: 'Bake a moist eggless chocolate cake with simple pantry ingredients for an easy, crowd-pleasing dessert.',
+    seoKeyword: 'moist eggless chocolate cake recipe',
+    tips: [
+      'Mix the batter only until the dry ingredients are incorporated to keep the cake tender.',
+      'Check the center with a toothpick near the end of baking; avoid overbaking.',
+    ],
     time: '45 min',
     servings: '8 servings',
     image: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=900&q=80',
@@ -142,7 +165,13 @@ export const recipes = [
     id: 5,
     slug: 'kanda-poha',
     title: 'Kanda Poha',
-    description: 'A light and savory Indian breakfast of flattened rice with onion, peanuts, and fresh lemon.',
+    seoTitle: 'Easy Kanda Poha Recipe for Breakfast',
+    description: 'Make easy kanda poha for breakfast with flattened rice, onion, peanuts, curry leaves, and fresh lemon.',
+    seoKeyword: 'easy kanda poha recipe for breakfast',
+    tips: [
+      'Rinse poha briefly and drain it well; soaking it too long can make it mushy.',
+      'Taste before serving and adjust the lemon and salt to your preference.',
+    ],
     time: '20 min',
     servings: '2 servings',
     image: 'https://images.unsplash.com/photo-1789991184412-c29c9dfa2b39?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D?auto=format&fit=crop&w=900&q=80',
@@ -158,7 +187,8 @@ export const recipes = [
       '1/4 tsp turmeric',
       '1 tbsp oil',
       '1 tbsp lemon juice',
-      'Fresh cilantro and salt to taste'
+      '2 tbsp chopped fresh cilantro',
+      '1/2 tsp salt, or to taste'
     ],
     instructions: [
       'Rinse the poha briefly in a sieve, drain well, and let it soften for 5 minutes.',
@@ -173,7 +203,13 @@ export const recipes = [
     id: 6,
     slug: 'paneer-butter-masala',
     title: 'Paneer Butter Masala',
-    description: 'Paneer in a creamy tomato and cashew sauce with warming Indian spices.',
+    seoTitle: 'Restaurant-Style Paneer Butter Masala Recipe',
+    description: 'Make restaurant-style paneer butter masala with paneer in a creamy tomato and cashew sauce with warming Indian spices.',
+    seoKeyword: 'restaurant style paneer butter masala recipe',
+    tips: [
+      'Blend the cooked tomato and cashew mixture until smooth for a silky sauce.',
+      'Add paneer near the end and simmer gently so it stays soft.',
+    ],
     time: '40 min',
     servings: '4 servings',
     image: 'https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=900&q=80',
@@ -190,7 +226,8 @@ export const recipes = [
       '1 tsp garam masala',
       '1 tsp Kashmiri chili powder',
       '1/4 cup cream',
-      'Salt and cilantro to taste'
+      '1/2 tsp salt, or to taste',
+      '2 tbsp chopped fresh cilantro'
     ],
     instructions: [
       'Blend the soaked cashews with a little water until smooth.',
