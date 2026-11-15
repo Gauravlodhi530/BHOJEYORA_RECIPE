@@ -1,11 +1,11 @@
 import React from 'react';
 import ResponsiveImage from './ResponsiveImage';
 
-const RecipeCard = ({ recipe, onClick }) => {
+const RecipeCard = React.memo(({ recipe, onRecipeClick }) => {
   return (
     <button
       type="button"
-      onClick={onClick}
+      onClick={() => onRecipeClick(recipe)}
       className="block w-full transform overflow-hidden rounded-2xl bg-white text-left shadow-lg transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl group"
     >
       <div className="relative h-52 overflow-hidden bg-gradient-to-br from-raw-umber to-cafe-noir sm:h-64">
@@ -58,6 +58,6 @@ const RecipeCard = ({ recipe, onClick }) => {
       </div>
     </button>
   );
-};
+});
 
 export default RecipeCard;

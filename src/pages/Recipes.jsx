@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import SearchBar from '../components/SearchBar';
 import CategoryFilter from '../components/CategoryFilter';
@@ -18,20 +18,19 @@ const Recipes = () => {
     }
   }, [location.state]);
 
-  const handleSearch = (term) => {
+  const handleSearch = useCallback((term) => {
     setSearchTerm(term);
-  };
+  }, []);
 
-  const handleCategoryChange = (category) => {
+  const handleCategoryChange = useCallback((category) => {
     setActiveCategory(category);
-  };
+  }, []);
 
-  const handleRecipeClick = (recipe) => {
+  const handleRecipeClick = useCallback((recipe) => {
     navigate(`/recipes/${recipe.slug || recipe.id}`);
-  };
+  }, [navigate]);
 
-  // Filter recipes based on category and search
-  const filteredRecipes = recipes.filter(recipe => {
+  const filteredRecipes = useMemo(() => recipes.filter((recipe) => {
     const matchesCategory = activeCategory === 'All' || 
       recipe.category === activeCategory ||
       recipe.tags?.some(tag => tag.toLowerCase().includes(activeCategory.toLowerCase()));
@@ -39,7 +38,7 @@ const Recipes = () => {
       recipe.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
       recipe.description.toLowerCase().includes(searchTerm.toLowerCase());
     return matchesCategory && matchesSearch;
-  });
+  }), [activeCategory, searchTerm]);
 
   return (
     <div className="min-h-screen bg-khaki py-12">

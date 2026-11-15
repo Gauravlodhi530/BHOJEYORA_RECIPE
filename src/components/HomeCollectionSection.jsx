@@ -1,7 +1,7 @@
 import React from 'react';
 import ResponsiveImage from './ResponsiveImage';
 
-const HomeCollectionSection = ({ eyebrow, title, description, items, className = '' }) => (
+const HomeCollectionSection = React.memo(({ eyebrow, title, description, items, className = '' }) => (
   <section className={`py-16 ${className}`}>
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div className="mb-10 text-center">
@@ -29,6 +29,6 @@ const HomeCollectionSection = ({ eyebrow, title, description, items, className =
       </div>
     </div>
   </section>
-);
+));
 
 export default HomeCollectionSection;

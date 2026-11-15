@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useCallback, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Hero from '../components/Hero';
 import SearchBar from '../components/SearchBar';
@@ -16,19 +16,19 @@ const Home = () => {
   const [activeCategory, setActiveCategory] = useState('All');
   const [searchTerm, setSearchTerm] = useState('');
 
-  const handleSearch = (term) => {
+  const handleSearch = useCallback((term) => {
     setSearchTerm(term);
-  };
+  }, []);
 
-  const handleCategoryChange = (category) => {
+  const handleCategoryChange = useCallback((category) => {
     setActiveCategory(category);
-  };
+  }, []);
 
-  const handleRecipeClick = (recipe) => {
+  const handleRecipeClick = useCallback((recipe) => {
     navigate(`/recipes/${recipe.slug || recipe.id}`);
-  };
+  }, [navigate]);
 
-  const filteredRecipes = recipes.filter((recipe) => {
+  const filteredRecipes = useMemo(() => recipes.filter((recipe) => {
     const matchesCategory =
       activeCategory === 'All' ||
       recipe.category === activeCategory ||
@@ -38,7 +38,7 @@ const Home = () => {
       recipe.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
       recipe.description.toLowerCase().includes(searchTerm.toLowerCase());
     return matchesCategory && matchesSearch;
-  });
+  }), [activeCategory, searchTerm]);
 
   return (
     <div className="min-h-screen bg-khaki">

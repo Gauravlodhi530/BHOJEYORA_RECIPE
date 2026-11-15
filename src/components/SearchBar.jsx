@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 
-const SearchBar = ({ onSearch }) => {
+const SearchBar = React.memo(({ onSearch }) => {
   const [searchTerm, setSearchTerm] = useState('');
 
   const handleSubmit = (e) => {
@@ -31,6 +31,6 @@ const SearchBar = ({ onSearch }) => {
       </form>
     </div>
   );
-};
+});
 
 export default SearchBar;
